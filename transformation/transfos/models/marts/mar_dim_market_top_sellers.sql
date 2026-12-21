@@ -15,4 +15,8 @@ GROUP BY
             (category, top_brand) -- Get the most brand brand by category
         )
 ORDER BY 
-        total_sales DESC
+        total_sales DESC,
+        (region, category) DESC,
+        (region, top_brand) DESC,
+        (category, top_brand) DESC
+        

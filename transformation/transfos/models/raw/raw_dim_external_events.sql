@@ -1,14 +1,9 @@
--- Import the external_events table from Snowflake and replace null values as well as modify the types
-
 -- Start by filling existing null values and replace them by the expression 'Unknown value'
-WITH external_events_with_null_values_filled AS 
+WITH external_events_with_null_values_filled AS
 (
-    SELECT  
-            -- A date column can't be modified with the macro input_unknown_value_for_null
-            date, 
-            -- A float column can't be modified with the macro input_unknown_value_for_null so a manual processing can be done
-            COALESCE(impact_score, 0) AS impact_score,
-            -- Call the macro input_unknown_value_for_null that replaces null values by 'Unknown value' on all the string columns
+    SELECT
+            date,
+            impact_score,
             {{ input_unknown_value_for_null([
                 'country',
                 'region',
@@ -16,30 +11,30 @@ WITH external_events_with_null_values_filled AS
                 'event_type',
                 'source'
             ]) }}
-    FROM 
+    FROM
             {{ source('raw', 'external_events') }}
 ),
 
 -- Remove duplicates from the table
-external_events_with_null_values_filled_and_no_duplicates AS 
+external_events_with_null_values_filled_and_no_duplicates AS
 (
-    SELECT 
+    SELECT
             DISTINCT *
-    FROM 
+    FROM
             external_events_with_null_values_filled
 )
 
-SELECT 
+SELECT
         ----- Date --------
-        CAST(date AS Date) AS date,
+        {{ correct_date_format('date') }} AS event_date,
         ----- Geographical details --------
-        CAST(country AS VARCHAR) AS country,
-        CAST(region AS VARCHAR) AS region,
+        CAST(country AS VARCHAR) AS event_country,
+        CAST(region AS VARCHAR) AS event_region,
         ----- Events details --------
         CAST(event_type AS VARCHAR) AS event_type,
         CAST(event_name AS VARCHAR) AS event_name,
         ----- KPI --------
         CAST(impact_score AS float) AS impact_score,
         CAST(source AS VARCHAR) AS source
-FROM 
+FROM
         external_events_with_null_values_filled_and_no_duplicates
