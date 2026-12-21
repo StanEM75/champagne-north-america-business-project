@@ -33,6 +33,7 @@ models:
   transfos:
     raw: 
       +schema: raw
+      +materialized: view
     intermediate:
       +schema: intermediate
       +materialized: table
