@@ -1,8 +1,8 @@
 -- Transform the external_events table
 SELECT 
-        date,
-        country,
-        region,
+        event_date,
+        event_country,
+        event_region,
         event_type,
         event_name,
         impact_score 

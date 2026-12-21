@@ -3,10 +3,10 @@
 
 -- Test all the date formats possible for this column
   COALESCE(
-    TRY_TO_DATE(TO_VARCHAR({{ col }}), 'YYYY-MM-DD'),
-    TRY_TO_DATE(TO_VARCHAR({{ col }}), 'DD-MM-YYYY'),
-    TRY_TO_DATE(TO_VARCHAR({{ col }}), 'DD/MM/YYYY'),
-    TRY_TO_DATE(TO_VARCHAR({{ col }}), 'YYYY/MM/DD')
-  )
+        TRY_TO_DATE(TRIM(TO_VARCHAR({{ col }})), 'YYYY-MM-DD'),
+        TRY_TO_DATE(TRIM(TO_VARCHAR({{ col }})), 'DD-MM-YYYY'),
+        TRY_TO_DATE(TRIM(TO_VARCHAR({{ col }})), 'MM/DD/YYYY'),
+        TRY_TO_DATE(TRIM(TO_VARCHAR({{ col }})), 'YYYY/MM/DD')
+    )
 
 {%- endmacro %}
