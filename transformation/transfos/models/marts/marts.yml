@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: mar_fct_sales
+    description: One row per retained sales line. Includes undated and flagged rows. Aggregate amounts by currency.
+    columns:
+      - name: sales_line_id
+        description: Fingerprint of the recorded line. Corrections to its source fields change this key.
+        data_tests: [not_null, unique]
+      - name: promotion_status
+        description: Eligibility based on product, distributor and dates. Missing evidence is distinct from a failed check.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['VALID', 'INVALID', 'UNVERIFIED', 'MISSING_PROMO_ID', 'NO_PROMO_ID']
+      - name: needs_sales_review
+        description: Flags missing keys or dates, unusable quantities, prices or currencies, and multi-line orders. Promotion eligibility is separate.
+        data_tests: [not_null]
+
+  - name: mar_sales_seasonality
+    description: Dated sales per calendar month, country and currency. Missing periods and zero denominators yield null growth.
+    columns:
+      - name: transaction_month
+        data_tests: [not_null]
+      - name: order_count
+        description: Distinct orders within this group. Do not sum across groups.
+      - name: yoy_growth_pct
+        description: Percentage change in recorded sales amount from the same month one year earlier.
+
+  - name: mar_event_performance
+    description: One dated event per name, type, country and region. Seven days on either side, excluding the event day. Windows can overlap. Volumes are descriptive and must not be summed across events.
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: is_region_confirmed
+        description: False indicates a country-level comparison because event region is missing.
+        data_tests: [not_null]
+      - name: units_event_day
+        description: Units recorded on the event date. Null if no quantity was observed.
+      - name: avg_daily_units_before
+        description: Mean over observed days only. Compare alongside days_observed_before.
+      - name: avg_daily_units_after
+        description: Mean over observed days only. Compare alongside days_observed_after.
+
+  - name: mar_data_quality
+    description: Current counts by quality check. Denominators vary and rows can be flagged more than once.
+    columns:
+      - name: check_name
+        data_tests: [not_null, unique]
+      - name: eligible_rows
+        data_tests: [not_null]
+      - name: flagged_rows
+        data_tests: [not_null]
+      - name: flagged_pct
+        description: Percentage among eligible rows. Null for empty populations.
