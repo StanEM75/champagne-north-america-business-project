@@ -24,7 +24,7 @@ market_top_sellers_with_null_values_filled_and_no_duplicates AS
 
 SELECT
         ----- Date --------
-        {{ correct_date_format('period') }} AS period,
+        TRY_TO_DATE(TRIM(TO_VARCHAR(period)) || '-01', 'YYYY-MM-DD') AS period,
         ----- Geographical details --------
         CAST(region AS VARCHAR) AS region,
         ----- Dimensions --------
