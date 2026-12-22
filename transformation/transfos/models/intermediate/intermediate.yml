@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: int_dim_date
+    description: Continuous calendar covering recorded dates and market periods.
+    columns:
+      - name: calendar_date
+        data_tests: [not_null, unique]
+
+  - name: int_dim_products
+    description: One row per SKU, with list prices per litre in each currency.
+    columns:
+      - name: sku
+        data_tests: [not_null, unique]
+      - name: universal_product_code
+        data_tests: [not_null, unique]
+
+  - name: int_dim_distributors
+    description: One row per distributor.
+    columns:
+      - name: distributor_id
+        data_tests: [not_null, unique]
+
+  - name: int_dim_retailers
+    description: Retailer details independent of the location of each sale.
+    columns:
+      - name: retailer_id
+        data_tests: [not_null, unique]
+
+  - name: int_dim_promotions
+    description: One promotion per ID. Duration includes both endpoints when known.
+    columns:
+      - name: promo_id
+        data_tests: [not_null, unique]
+
+  - name: int_bridge_promotion_products
+    description: Distinct eligible promotion and SKU pairs.
+    columns:
+      - name: promo_id
+        data_tests: [not_null]
+      - name: sku
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_dim_products')
+                field: sku
+
+  - name: int_dim_external_events
+    description: Named events with positive impact scores, including undated events.
+    columns:
+      - name: has_valid_event_date
+        data_tests: [not_null]
+
+  - name: int_bridge_sales_events
+    description: Same-day event candidates by sales location. Use EXISTS to filter sales without multiplying amounts.
+    columns:
+      - name: is_region_confirmed
+        description: False indicates unknown geographic scope and only a country match.
+        data_tests: [not_null]
+
+  - name: int_fct_market_top_sellers
+    description: Leading brand volume by month, region and category. Prior volume requires adjacent months.
+    columns:
+      - name: period
+        data_tests: [not_null]
+      - name: region
+        data_tests: [not_null]
+
+  - name: int_fct_logistics_costs
+    description: One row per shipment leg. USD fixed cost excludes variable charges and customs duties.
+    columns:
+      - name: shipment_id
+        data_tests: [not_null]
+      - name: leg_no
+        data_tests: [not_null]
+      - name: is_leg_continuous
+        description: Compares the leg origin with the previous destination. Null for the first leg.
+
+  - name: int_fct_sales
+    description: One row per retained source line. Multiple lines per order may include corrections.
+    columns:
+      - name: transaction_id
+        data_tests: [not_null]
+      - name: sales_amount
+        description: Units times recorded unit price. Aggregate separately by currency.
+      - name: is_promotion_product_valid
+        description: Whether the sale SKU is listed by the promotion. Null when unverifiable.
+      - name: is_promotion_distributor_valid
+        description: Whether the sale and promotion have the same distributor.
+      - name: is_promotion_date_valid
+        description: Inclusive date check. Null when available dates cannot establish eligibility.

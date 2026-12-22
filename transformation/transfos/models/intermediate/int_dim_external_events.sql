@@ -1,19 +1,14 @@
--- Transform the external_events table
-SELECT 
-        event_date,
-        event_country,
-        event_region,
-        event_type,
-        event_name,
-        impact_score 
--- Don't select source as it doesn't bring so much information
-FROM 
-        {{ ref('raw_dim_external_events') }}
--- Exclude rows corresponding to unknown events and null impact scores as it won't bring any information
-WHERE 
-        event_name != 'Unknown value' -- Exclude unknown events
-AND 
-        impact_score > 0 -- Exclude impact scores equal to 0
--- Order by impact_score to get the events with the highest impact
-ORDER BY 
-        impact_score DESC
+SELECT
+    event_date,
+    event_date IS NOT NULL AS has_valid_event_date,
+    DATE_TRUNC('MONTH', event_date) AS event_month,
+    YEAR(event_date) AS event_year,
+    MONTH(event_date) AS event_month_number,
+    DAYOFWEEKISO(event_date) AS event_day_of_week,
+    event_country,
+    NULLIF(event_region, 'Unknown value') AS event_region,
+    event_type,
+    event_name,
+    impact_score
+FROM {{ ref('raw_dim_external_events') }}
+WHERE event_name <> 'Unknown value' AND impact_score > 0
