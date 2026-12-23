@@ -1,0 +1,12 @@
+﻿MODEL_NAME,CHECK_NAME,ELIGIBLE_ROWS,FLAGGED_ROWS,FLAGGED_PCT
+mar_fct_sales,missing_date,11,0,0.00
+mar_fct_sales,missing_sku,11,0,0.00
+mar_fct_sales,nonpositive_or_missing_quantity,11,0,0.00
+mar_fct_sales,multiple_lines,11,0,0.00
+mar_fct_sales,sales_review,11,0,0.00
+mar_fct_sales,invalid_promotion,3,0,0.00
+mar_fct_sales,unverified_promotion,3,0,0.00
+mar_fct_sales,missing_promo_id,3,0,0.00
+int_dim_external_events,missing_event_date,10,0,0.00
+int_fct_logistics_costs,missing_case_rate,4,0,0.00
+int_fct_logistics_costs,discontinuous_leg,2,0,0.00

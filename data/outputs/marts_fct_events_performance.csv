@@ -1,0 +1,11 @@
+﻿EVENT_DATE,EVENT_COUNTRY,EVENT_REGION,EVENT_TYPE,EVENT_NAME,IS_REGION_CONFIRMED,DAYS_OBSERVED_BEFORE,DAYS_OBSERVED_AFTER,UNITS_BEFORE,UNITS_EVENT_DAY,UNITS_AFTER,AVG_DAILY_UNITS_BEFORE,AVG_DAILY_UNITS_AFTER
+2025-02-14,USA,NY,holiday,Valentine’s Day,TRUE,1,1,5,20,2,5.000000,2.000000
+2025-02-09,USA,NY,sport,Winter Football Final,TRUE,0,1,,5,20,,20.000000
+2025-02-19,USA,NY,festival,Manhattan Restaurant Week,TRUE,1,0,20,2,,20.000000,
+2025-02-15,Canada,QC,festival,Festival des bulles,TRUE,1,1,4,15,6,4.000000,6.000000
+2025-02-11,Canada,QC,weather,Tempête de neige,TRUE,0,1,,4,15,,15.000000
+2024-02-14,USA,NY,holiday,Valentine’s Day,TRUE,0,0,,4,,,
+2025-01-15,USA,NY,festival,Hudson Winter Tasting,TRUE,0,0,,2,,,
+2025-01-18,Canada,QC,sport,Coupe de hockey de Montréal,TRUE,0,0,,5,,,
+2024-02-15,Canada,QC,festival,Festival des bulles,TRUE,0,0,,6,,,
+2025-02-20,Canada,QC,festival,Soirée gastronomique de Québec,TRUE,1,0,15,6,,15.000000,
