@@ -1,0 +1,5 @@
+shipment_id,leg_no,origin,destination,country,mode,distance_km,lead_time_days,fixed_cost,variable_cost_per_case,currency,duties_rate,fx_usd_to_cad,incoterms
+SHP10001,1,Le Havre,New York,USA,Sea,5840,12,1850,1.15,USD,0.02,1.36,DDP
+SHP10001,2,New York,Albany,USA,Truck,245,1,425,0.65,USD,0,1.36,DDP
+SHP10002,1,Le Havre,Montréal,Canada,Sea,5780,13,2100,1.35,CAD,0.015,1.38,CIF
+SHP10002,2,Montréal,Québec,Canada,Truck,255,1,485,0.75,CAD,0,1.38,CIF

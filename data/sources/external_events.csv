@@ -1,0 +1,11 @@
+date,country,region,event_name,event_type,impact_score,source
+2024-02-14,USA,NY,Valentine’s Day,holiday,0.61,Demo calendar
+2024-02-15,Canada,QC,Festival des bulles,festival,0.68,Demo calendar
+2025-01-15,USA,NY,Hudson Winter Tasting,festival,0.52,Demo calendar
+2025-01-18,Canada,QC,Coupe de hockey de Montréal,sport,0.49,Demo calendar
+2025-02-09,USA,NY,Winter Football Final,sport,0.83,Demo calendar
+2025-02-11,Canada,QC,Tempête de neige,weather,0.32,Demo calendar
+2025-02-14,USA,NY,Valentine’s Day,holiday,0.65,Demo calendar
+2025-02-15,Canada,QC,Festival des bulles,festival,0.75,Demo calendar
+2025-02-19,USA,NY,Manhattan Restaurant Week,festival,0.57,Demo calendar
+2025-02-20,Canada,QC,Soirée gastronomique de Québec,festival,0.62,Demo calendar

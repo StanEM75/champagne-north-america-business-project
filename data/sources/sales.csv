@@ -1,0 +1,12 @@
+date,country,state_province,distributor_id,channel,retailer_id,sku,product_name,bottle_size_ml,units,unit_price,currency,discount_applied,order_id,invoice_id,promo_id
+2024-02-14,USA,NY,D001,On-Trade,R001,CH-01-750,Maison Étoile - Brut Tradition 750ml,750,4,60.00,USD,0,O500001,INV500001,
+2024-02-15,Canada,QC,D002,Off-Trade,R002,CH-02-375,Maison Étoile - Rosé 375ml,375,6,47.00,CAD,0,O500002,INV500002,
+2025-01-15,USA,NY,D001,E-Commerce,R003,CH-03-1500,Maison Étoile - Blanc de Blancs 1500ml,1500,2,140.00,USD,0,O500003,INV500003,
+2025-01-18,Canada,QC,D002,Off-Trade,R002,CH-01-750,Maison Étoile - Brut Tradition 750ml,750,5,80.00,CAD,0,O500004,INV500004,
+2025-02-09,USA,NY,D001,On-Trade,R001,CH-01-750,Maison Étoile - Brut Tradition 750ml,750,5,60.00,USD,0,O500005,INV500005,
+2025-02-11,Canada,QC,D002,Off-Trade,R002,CH-02-375,Maison Étoile - Rosé 375ml,375,4,47.00,CAD,0,O500006,INV500006,
+2025-02-14,USA,NY,D001,On-Trade,R001,CH-01-750,Maison Étoile - Brut Tradition 750ml,750,12,54.00,USD,1,O500007,INV500007,P1001
+2025-02-14,USA,NY,D001,E-Commerce,R003,CH-02-375,Maison Étoile - Rosé 375ml,375,8,31.50,USD,1,O500008,INV500008,P1001
+2025-02-15,Canada,QC,D002,Off-Trade,R002,CH-02-375,Maison Étoile - Rosé 375ml,375,15,42.00,CAD,1,O500009,INV500009,P1002
+2025-02-19,USA,NY,D001,On-Trade,R001,CH-03-1500,Maison Étoile - Blanc de Blancs 1500ml,1500,2,140.00,USD,0,O500010,INV500010,
+2025-02-20,Canada,QC,D002,Off-Trade,R002,CH-01-750,Maison Étoile - Brut Tradition 750ml,750,6,80.00,CAD,0,O500011,INV500011,
