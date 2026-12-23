@@ -17,13 +17,13 @@ These [11 synthetic orders](data/outputs/marts_fct_sales.csv) suggest two pilots
 
 | Technology | Role in the project |
 |---|---|
-| Snowflake | Stores the eight source tables and runs the SQL transformations. |
-| dbt Core & dbt-snowflake | Build models in dependency order and run data quality tests. |
-| SQL & Jinja | Calculate sales and logistics metrics and reuse logic across models. |
-| YAML | Defines source tables, model documentation and test configuration. |
-| Snowflake Semantic Views | Define sales metrics and relationships in [SEM_SALES](transformation/transfos/models/semantic/sem_sales.sql). |
-| Cortex Analyst | Uses the semantic view to answer questions about sales in natural language. |
-| Python | Runs dbt Core and the Snowflake adapter with the versions in [requirements.txt](requirements.txt). |
+| ![Snowflake](https://img.shields.io/badge/Snowflake-147DA7?style=flat&logo=snowflake&logoColor=white) | Stores the eight source tables and runs the SQL transformations. |
+| <img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/dbt.svg" alt="dbt" width="20" height="20"> ![dbt Core](https://img.shields.io/badge/dbt%20Core-C94D30?style=flat) ![dbt-snowflake](https://img.shields.io/badge/dbt--snowflake-147DA7?style=flat&logo=snowflake&logoColor=white) | Build models in dependency order and run data quality tests. |
+| ![SQL](https://img.shields.io/badge/SQL-147DA7?style=flat&logo=snowflake&logoColor=white) ![Jinja](https://img.shields.io/badge/Jinja-B41717?style=flat&logo=jinja&logoColor=white) | Calculate sales and logistics metrics and reuse logic across models. |
+| ![YAML](https://img.shields.io/badge/YAML-A80030?style=flat&logo=yaml&logoColor=white) | Defines source tables, model documentation and test configuration. |
+| ![Snowflake Semantic Views](https://img.shields.io/badge/Snowflake%20Semantic%20Views-147DA7?style=flat&logo=snowflake&logoColor=white) | Define sales metrics and relationships in [SEM_SALES](transformation/transfos/models/semantic/sem_sales.sql). |
+| ![Cortex Analyst](https://img.shields.io/badge/Cortex%20Analyst-147DA7?style=flat&logo=snowflake&logoColor=white) | Uses the semantic view to answer questions about sales in natural language. |
+| ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) | Runs dbt Core and the Snowflake adapter with the versions in [requirements.txt](requirements.txt). |
 
 ## Business Context
 
