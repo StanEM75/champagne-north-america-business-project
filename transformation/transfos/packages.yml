@@ -1,0 +1,6 @@
+packages:
+  - package: get-select/dbt_snowflake_monitoring
+    version: 5.6.1
+
+  - package: Snowflake-Labs/dbt_semantic_view
+    version: 1.0.3

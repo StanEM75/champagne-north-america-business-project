@@ -31,12 +31,18 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   transfos:
-    raw: 
+    raw:
       +schema: raw
       +materialized: view
+
     intermediate:
       +schema: intermediate
       +materialized: table
+
     marts:
       +schema: marts
       +materialized: table
+
+    semantic:
+      +schema: semantic
+      +materialized: semantic_view
