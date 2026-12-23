@@ -4,19 +4,28 @@
 
 ## Overview
 
-Simulate a business analytics project for a French champagne retailer expanding into North America. Build a data transformation pipeline to analyze sales performance, identify seasonal opportunities, and support market adaptation in the United States and Canada.
+This project uses synthetic sales data to explore how a French champagne retailer could adapt its product range in the United States and Canada. A dbt pipeline transforms the data in Snowflake and exposes sales metrics to Cortex Analyst.
 
+## Key Findings
+
+Across [11 synthetic orders](data/outputs/marts_fct_sales.csv), Canada sold more bottles, but the US sold **40% more champagne by volume** because its orders included larger formats.
+
+| Market | Bottles sold | Volume (L) | Sales |
+|---|---:|---:|---:|
+| Canada | 36 | 17.625 | CAD 1,980 |
+| United States | 33 | 24.750 | USD 2,000 |
 
 ## Tech Stack
 
-| Technology | Purpose |
+| Technology | Role in the project |
 |---|---|
-| ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) | Data exploration, profiling and processing |
-| ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white) | Data manipulation and exploratory analysis |
-| ![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=flat&logo=snowflake&logoColor=white) | Cloud data warehouse for SQL transformations |
-| ![dbt](https://img.shields.io/badge/dbt-FB542B?style=flat&logo=dbt&logoColor=white) | Data transformation, modeling and quality tests |
-| ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white) | Exploratory data analysis |
-| ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white) | Automated Python tests |
+| Snowflake | Stores the eight source tables and runs the SQL transformations. |
+| dbt Core & dbt-snowflake | Build models in dependency order and run data quality tests. |
+| SQL & Jinja | Calculate sales and logistics metrics and reuse logic across models. |
+| YAML | Defines source tables, model documentation and test configuration. |
+| Snowflake Semantic Views | Define sales metrics and relationships in [SEM_SALES](transformation/transfos/models/semantic/sem_sales.sql). |
+| Cortex Analyst | Uses the semantic view to answer questions about sales in natural language. |
+| Python | Runs dbt Core and the Snowflake adapter with the versions in [requirements.txt](requirements.txt). |
 
 ## Business Context
 
@@ -43,55 +52,34 @@ The project uses synthetic datasets representing a champagne retailer operating 
 
 | Dataset | Purpose |
 |---|---|
-| **Sales** | Historical transactions across the United States and Canada (2023–2024) |
+| **Sales** | 11 sample transactions in the United States and Canada (2024–2025) |
 | **Product Catalog** | Champagne products, categories and pricing |
 | **Distributors & Retailers** | North American distribution network |
 | **Promotions** | Historical promotional campaigns |
 | **External Events** | Holidays, festivals and events potentially influencing demand |
 | **Market Top Sellers** | Proxy data describing competing products and market trends |
-| **Logistics Costs** | Transportation, storage and import-related expenses |
+| **Logistics Costs** | Transport costs, transit times and duty rates by shipment leg |
 
 ## Data Pipeline Architecture
 
-The project follows three main steps:
-
-### 1. Data Exploration
-
-- Explore datasets using Python, Pandas and Jupyter notebooks.
-- Identify missing values, duplicates and inconsistent formats.
-- Examine sales, product, distributor and external event data.
-
-### 2. Data Transformation
-
-- Use dbt to build SQL transformation models in Snowflake.
-- Organize data into raw, intermediate and marts layers.
-- Standardize data formats, remove duplicates and handle missing values.
-- Apply dbt data quality tests, including uniqueness, non-null constraints and accepted values.
-
-### 3. Business Analysis
-
-- Analyze seasonal patterns in North American champagne sales.
-- Identify events with high estimated sales impact.
-- Explore product and competitor information to support business decisions.
+1. Load the [eight synthetic CSV files](data/sources/) into the Snowflake tables declared in [sources.yml](transformation/transfos/models/raw/sources.yml).
+2. Run dbt to validate the sources, transform records and build the analytical tables.
+3. Review the [sample outputs](data/outputs/) or query the sales metrics through Cortex Analyst using the deployed semantic view.
 
 ## Data Modeling
 
-The dbt project is organized into three layers:
-
 | Layer | Purpose |
 |---|---|
-| **Raw** | Define and expose source datasets |
-| **Intermediate** | Clean, standardize and transform business data |
-| **Marts** | Produce analytical datasets for business reporting |
+| [Raw](transformation/transfos/models/raw/) | Standardize source fields, parse dates and remove exact duplicates from sales. |
+| [Intermediate](transformation/transfos/models/intermediate/) | Calculate line amounts and volumes, check promotion eligibility and normalize logistics costs. |
+| [Marts](transformation/transfos/models/marts/) | Report sales, seasonality, event comparisons and data quality indicators. |
+| [Semantic](transformation/transfos/models/semantic/) | Connect sales to products, distributors and retailers. Keep USD and CAD sales in separate metrics. |
 
 ## Project Structure
 
-- [`documentation/`](documentation/) — Business context, objectives and interview questions.
-- [`exploration/notebooks/`](exploration/notebooks/) — Exploratory data analysis.
-- [`exploration/data/`](exploration/data/) — Synthetic business datasets.
-- [`exploration/packages/`](exploration/packages/) — Python utilities.
-- [`exploration/tests/`](exploration/tests/) — Automated data exploration tests.
-- [`transformation/transfos/models/`](transformation/transfos/models/) — dbt SQL transformation models.
-- [`transformation/transfos/macros/`](transformation/transfos/macros/) — Reusable SQL macros.
+- [Business objectives](documentation/Business_Objectives.md) and [interview questions](documentation/Interview_Questions.md) describe the business requirements.
+- [Source CSVs](data/sources/) and [sample mart exports](data/outputs/) show the inputs and results.
+- [dbt models](transformation/transfos/models/) and [macros](transformation/transfos/macros/) contain the transformation logic.
+- [dbt_project.yml](transformation/transfos/dbt_project.yml) configures the layers and [packages.yml](transformation/transfos/packages.yml) lists the dbt packages.
 
 *Personal project focused on analytics engineering, dbt, data quality and business intelligence in the North American market.*
