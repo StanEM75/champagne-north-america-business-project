@@ -16,6 +16,7 @@ pyproject.toml
 
 # Jupyter notebooks
 .ipynb_checkpoints
+/exploration/
 
 # VSCode
 .vscode/
