@@ -1,0 +1,6 @@
+sku,brand,cuvee,bottle_size_ml,category,upc,list_price_usd,list_price_cad,launch_date
+CH-01-750,Maison Étoile,Brut Tradition,750,Champagne,800000000006,60,80,2023-04-15
+CH-02-375,Maison Étoile,Rosé,375,Champagne,800000000013,35,47,2023-04-15
+CH-03-1500,Maison Étoile,Blanc de Blancs,1500,Champagne,800000000020,140,190,2023-04-15
+CH-04-750,Maison Étoile,Blanc de Noirs,750,Champagne,800000000037,72,98,2023-09-01
+CH-05-750,Maison Étoile,Extra Brut,750,Champagne,800000000044,66,89,2023-11-15

@@ -1,0 +1,11 @@
+promo_id,distributor_id,start_date,end_date,discount_type,discount_value,products,description
+P1001,D001,2025-02-10,2025-02-16,percent,10,"CH-01-750,CH-02-375",Valentine’s week
+P1002,D002,2025-02-13,2025-02-17,fixed,5,CH-02-375,Festival offer
+P1003,D001,2024-02-10,2024-02-14,fixed,8,CH-04-750,Valentine’s dinner pairing
+P1004,D002,2024-02-12,2024-02-18,percent,12,CH-05-750,Festival discovery offer
+P1005,D001,2025-01-12,2025-01-16,percent,15,"CH-04-750,CH-05-750",Hudson tasting selection
+P1006,D002,2025-01-17,2025-01-19,fixed,10,CH-03-1500,Hockey weekend magnum
+P1007,D001,2025-02-07,2025-02-09,fixed,6,CH-05-750,Football final special
+P1008,D002,2025-02-08,2025-02-12,percent,10,"CH-01-750,CH-04-750",Winter selection
+P1009,D001,2025-02-17,2025-02-23,percent,12,"CH-01-750,CH-04-750",Restaurant week pairing
+P1010,D002,2025-02-19,2025-02-21,fixed,7,CH-05-750,Québec dining special
