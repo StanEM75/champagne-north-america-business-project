@@ -10,8 +10,8 @@ This project uses synthetic sales data to explore how a French champagne retaile
 
 These [11 synthetic orders](data/outputs/marts_fct_sales.csv) suggest two pilots to validate with real sales data.
 
-- **Canada — Test a wider half-bottle range.** The 375 ml rosé accounted for 25 of 36 bottles sold. Offer a second cuvée in the same size to see whether demand follows the format or the wine.
-- **United States — Pilot magnums for special occasions.** Four magnums accounted for 24% of US volume. Compare sales and gross margin per litre on event weekends with those on regular weekends.
+- **Canada - Test a wider half-bottle range.** The 375 ml rosé accounted for 25 of 36 bottles sold. Offer a second cuvée in the same size to see whether demand follows the format or the wine.
+- **United States - Pilot magnums for special occasions.** Four magnums accounted for 24% of US volume. Compare sales and gross margin per litre on event weekends with those on regular weekends.
 
 ## Tech Stack
 
